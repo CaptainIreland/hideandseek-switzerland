@@ -53,7 +53,7 @@ Pricing found by search only (developers.google.com was unreachable, so unconfir
 
 ## 4. Area manifest
 
-One JSON file per area, at `areas/<area-id>/manifest.json`. A Claude chat is good at writing this file (references, line names, settings) and bad at boundary coordinates, so geometry always comes from authoritative sources resolved by the build, never from coordinates typed into the manifest. A raw GeoJSON file is allowed as an escape hatch for a hand-drawn area.
+One JSON file per area, at `v2/areas/<area-id>/manifest.json`. A Claude chat is good at writing this file (references, line names, settings) and bad at boundary coordinates, so geometry always comes from authoritative sources resolved by the build, never from coordinates typed into the manifest. A raw GeoJSON file is allowed as an escape hatch for a hand-drawn area.
 
 Illustrative schema. The build session finalises field names. Values marked "resolve" are looked up by the build and confirmed in the report, not trusted from the manifest author.
 
@@ -63,18 +63,19 @@ Illustrative schema. The build session finalises field names. Values marked "res
   "id": "tyne-and-wear-metro",
   "name": "Tyne and Wear Metro",
   "units_default": "mi",
+  "distance_rules": "imperial",
   "game_size": { "default": "small", "allowed": ["small"] },
 
   "play_area": { "type": "station-buffer" },
 
   "stations": {
     "lines": [
-      { "label": "Tyne and Wear Metro", "osm": "resolve" },
-      { "label": "Northumberland Line", "osm": "resolve" }
+      { "label": "Tyne and Wear Metro", "kind": "rail", "osm": "resolve" },
+      { "label": "Northumberland Line", "kind": "rail", "osm": "resolve" }
     ],
-    "ferries": [ { "label": "Shields Ferry", "osm": "resolve" } ],
+    "ferries": [ { "label": "Shields Ferry", "kind": "ferry", "osm": "resolve" } ],
     "extra_candidates": [
-      { "rule": "amenity=bus_station", "inside_play_area_only": true, "default": "on" }
+      { "rule": "amenity=bus_station", "kind": "bus", "inside_play_area_only": true, "default": "on" }
     ],
     "add": [],
     "remove": []
@@ -100,18 +101,25 @@ Illustrative schema. The build session finalises field names. Values marked "res
 
   "layers": {
     "coastline": true,
+    "landmass": false,
     "water": { "min_area_km2": "tune" },
     "elevation": { "source": "default", "grid_km": "tune", "round_m": "tune" },
     "mountains": null,
     "highspeed": null
   },
 
+  "house_rules": { "nearest_station_matching": true },
+
   "cross_checks": [
     { "what": "stations", "source": "resolve (UK: NaPTAN, assumption)" },
     { "what": "hospital", "source": "resolve (UK: NHS list, assumption)" }
-  ]
+  ],
+
+  "sources": [ { "url": "...", "read": "YYYY-MM-DD", "used_for": "..." } ]
 }
 ```
+
+Manifests are drafted with the prompt template in `docs/v2-manifest-prompt.md`, which researches ticket coverage first and records its sources in `sources`. Each area keeps the prompt that made it beside its manifest (`v2/areas/<area-id>/manifest-prompt.md`). The Metro game's filled-in prompt is already there. Keep the template's schema in step with this one.
 
 `play_area.type` options:
 
@@ -428,7 +436,7 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 |---|---|---|
 | 1 | ~~Small and Medium radar, matching and measuring lists~~ Closed 7 December 2026: investigation book supplied (section 11). | - |
 | 1a | ~~Metric values~~ Decided: imperial is the rule, kilometres are an exact display conversion, v1's rounded metric set is opt-in (section 11). | - |
-| 2 | Exact Pop PAYG coverage | A Cowork session checks the Nexus pages directly (prompt drafted 7 December 2026); paste its findings into section 5 |
+| 2 | Exact Pop PAYG coverage | Run `v2/areas/tyne-and-wear-metro/manifest-prompt.md`, whose research step reads the Nexus pages directly; fold its report into section 5 |
 | 3 | ~~Where v2 lives~~ Decided: `/v2/`, with `areas/` beneath it; v1 keeps the site root. | - |
 | 4 | ~~Metro border~~ Decided: none named; border question greyed out for the Metro game. | - |
 | 5 | OSM tagging of Metro, Northumberland Line and Shields Ferry routes | First build report |
