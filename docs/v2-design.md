@@ -176,7 +176,7 @@ General principle: the app no longer hard-codes a question list. Each question t
 - Each game division maps to an **ordered fallback list** of OSM `admin_level` values plus a label shown to players. For example, `{"label": "Council area", "admin_levels": [8, 6]}` means a district where one exists, otherwise a unitary authority.
 - For a point, the division is the first level in the list with a polygon containing it. Matching compares polygon identity, so mixed levels are fine.
 - The build report shows, per division, the share of the play area covered and where the gaps are, so a gap is found before the game, not during it.
-- Divisions also supply "measure to division border" questions, replacing v1's canton border and district border.
+- The 1st and 2nd divisions also supply "measure to division border" questions, replacing v1's canton border and district border. The investigation book lists border measuring for the 1st and 2nd divisions only, so the 3rd and 4th get matching but not border measuring.
 - The catalogue supports up to **four** divisions. The rulebook defines 1st to 4th, notes that "some places have no fourth administrative division", and leaves seekers to clarify ambiguity. v1 only had three. A point with no polygon at any level in its list is a valid null answer, as v1 already treats abolished Swiss districts.
 
 Why a fallback list: a test on a UK-wide game showed one level per division fails. Per search results (the OSM wiki was blocked, so unchecked): the four nations are level 4; English regions now carry `boundary=statistical`, so level 5 may be empty; unitary authorities have no separate level 8 district; English parishes (level 10) are absent across most cities. Rejected: one level per division, auto-picking levels (meaningless labels to players), hard-coded UK levels (breaks "any area").
@@ -317,6 +317,26 @@ From photos of the rulebook Mark supplied on 7 December 2026 (pages 2, 4, 31, 33
 | Thermometer | 1/2 mi, 3 mi (1, 5 km) | adds 10 mi (15 km) | adds 50 mi (75 km) |
 | Tentacles | **none** | museums, libraries, movie theatres, hospitals within 1 mi (2 km) | adds metro lines, zoos, aquariums, amusement parks within 15 mi (25 km) |
 | Photo answer time | 10 min | 10 min | 20 min |
+| Radar | 1/4, 1/2, 1, 3, 5, 10, 25, 50, 100 mi, all sizes (the photo cuts off below 100 mi) | same | same |
+| Matching | every item on the pad, all sizes (no size badges) | same | same |
+| Measuring | every item on the pad, all sizes (no size badges) | same | same |
+
+Investigation book pages for radar, thermometer, matching, measuring, tentacles and photos were supplied on 7 December 2026. Radar values match v1's `UNIT_TABLE` exactly. Because matching and measuring carry no size restrictions, **a Small game such as the Metro game needs the full places catalogue**, not just stations.
+
+### Investigation book compared with v1
+
+| Pad item | v1 | v2 |
+|---|---|---|
+| Matching: commercial airport, transit line, station name length, 1st to 3rd division, mountain, park, places of interest, hospital, library, foreign consulate | yes | carry over |
+| Matching: 4th admin division | no | add (section 7) |
+| Matching: landmass | null (Switzerland is one piece) | manifest flag, off by default; only meaningful where the play area spans islands |
+| **Matching: street or path** | **no** | **open question 16** |
+| Matching: nearest train station | v1 offers it, **not on the pad** | **open question 18** |
+| Measuring: commercial airport, high-speed line, rail station, international border, sea level, water, mountain, park, places of interest, hospital, library, foreign consulate | yes | carry over |
+| Measuring: 1st and 2nd admin division border | yes (canton, district) | carry over; **only 1st and 2nd**, not 3rd or 4th |
+| Measuring: coastline | null | implement (section 7) |
+| Tentacles: metro lines (Large) | no | add |
+| Photos | not modelled | out of scope |
 
 Consequences for the build:
 
@@ -328,7 +348,7 @@ Consequences for the build:
 - Hiding period and photo answer time are not modelled by v1. A setup screen could display them, or a timer could use them later; neither is needed for the first build.
 - Photo questions (tallest structure, the sky, train platform, streets traced and so on) are answered with photographs, not geometry, and stay out of scope as in v1.
 
-**Still missing, and still blocking Small and Medium:** the per-size lists for **radar distances**, **matching** and **measuring** questions. None of the photos cover them. Without them the app cannot know which matching and measuring questions a Small game offers, which also decides how much place data the Metro game actually needs. Build everything else in the meantime, with Large working.
+With the investigation book supplied, Small and Medium are no longer blocked. Only the metric values (open question 1a) remain unconfirmed.
 
 ## 12. Cost
 
@@ -368,8 +388,8 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 
 | # | Question | What settles it |
 |---|---|---|
-| 1 | Small and Medium radar, matching and measuring lists (blocks the Metro game). Hiding zones, thermometer and tentacles are now known (section 11). | Mark supplies photos of those rulebook pages |
-| 1a | Metric values for Small and Medium (inferred by position from v1's Large pairs) | Check the book's metric pad |
+| 1 | ~~Small and Medium radar, matching and measuring lists~~ Closed 7 December 2026: investigation book supplied (section 11). | - |
+| 1a | Metric values for Small and Medium (inferred by position from v1's Large pairs; the book photographed is imperial) | Check a metric investigation book; not blocking for an imperial game |
 | 2 | Exact Pop PAYG coverage | Check Nexus pages directly (research was search snippets only) |
 | 3 | Where v2 lives, given v1 keeps the site root (assumed `/v2/`, with `areas/` beneath it) | Mark confirms |
 | 4 | Does the Metro manifest name a border? | Mark decides when writing the manifest |
@@ -384,6 +404,9 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 | 13 | Which account used the credits (assumed Google Cloud for v1 sweeps) | Mark confirms; only affects the history in section 3 |
 | 14 | Quality-signal thresholds for parks, golf courses and other categories | Tune on the first build |
 | 15 | Retention policy for old builds | Only needed if builds pile up |
+| 16 | Matching "street or path" (on the pad for all sizes, never in v1): implement, defer, or record the answer without a map effect | Mark decides |
+| 17 | Which stops count as "station" in each question when hiding stops include ferry landings and bus stations (rail station measuring, station name length, transit line) | Mark decides |
+| 18 | v1's "nearest train station" matching is not on the pad: drop, or keep as an opt-in house rule | Mark decides |
 
 ## 17. Suggested build order
 
@@ -394,4 +417,4 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 5. Places catalogue, reference-world fetch with the correctness check, cross-checks.
 6. Divisions, border, coastline, water, transit lines, elevation.
 7. Tailoring, practice slot, amendment flow.
-8. Small and Medium tables (section 11) once radar, matching and measuring are supplied, plus the Large metro-line tentacle, then the first Metro game.
+8. Small and Medium tables (section 11), the Large metro-line tentacle and whatever open questions 16 to 18 settle, then the first Metro game.
