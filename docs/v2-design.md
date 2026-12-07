@@ -80,6 +80,11 @@ Illustrative schema. The build session finalises field names. Values marked "res
     "remove": []
   },
 
+  "station_meaning": {
+    "station": ["rail", "ferry", "bus"],
+    "rail_station": ["rail"]
+  },
+
   "divisions": [
     { "label": "Council area", "admin_levels": [8, 6] }
   ],
@@ -187,11 +192,35 @@ The border question measures to a real boundary named in the manifest's `border`
 
 ### Other layers
 
-- **Coastline**: implemented from OSM `natural=coastline`. It was null in v1 only because Switzerland is landlocked. Landmass stays as v1 unless the pads say otherwise.
+- **Coastline**: implemented from OSM `natural=coastline`. It was null in v1 only because Switzerland is landlocked. Landmass is a manifest flag, off by default, since it only means anything where the play area spans more than one landmass.
 - **Water**: as v1, from OSM, with a manifest minimum size.
 - **Transit line matching**: built from the same OSM route relations that define the stations, replacing v1's Swiss GTFS (General Transit Feed Specification) feed.
 - **Elevation**: a global open digital elevation model by default, so any area works; the manifest may name a national one. Dataset and licence are to be chosen at build time. Grid spacing and rounding become manifest settings, because v1's 1 km grid and 50 m rounding suit the Alps but are likely too coarse for low-lying areas.
 - **Mountains and high-speed rail**: manifest thresholds, greyed out where nothing qualifies. Expected to be off for the Metro game.
+
+### What "station" means in each question
+
+Hiding stops now come in kinds: `rail` (Metro, Northumberland Line), `ferry` (Shields Ferry landings) and `bus` (bus stations). The manifest's `station_meaning` field maps each wording on the pad to the kinds it covers. Decided by Mark for the Metro game:
+
+- **"Station"**, wherever the pad says station without "rail", means **every hiding stop**. That covers station name length, transit line and the station tools below.
+- **"Rail station"** (measuring) means **rail only**, so ferry landings and bus stations are not measured to.
+
+Transit line matching therefore needs a line for every hiding stop. Rail and ferry lines come from the OSM route relations that define them. For bus stations, the build fetches the OSM bus route relations that stop there. The report lists any hiding stop with no line found, which gives a null answer for an asker whose nearest stop it is. (Applying the "every hiding stop" rule to transit line is Claude's reading of Mark's answer, recorded for confirmation.)
+
+### Station tools that are not on the pad
+
+v1's "nearest train station" matching is not in the investigation book, but it stays. Mark's reason: it lets seekers narrow the map to a specific hiding stop they have identified by other means, such as a photo, when the map rendering alone would not show it. It uses "station" as defined above, so in the Metro game it covers every hiding stop. Station identified and station ruled out also stay (section "Unchanged from v1").
+
+### Street or path matching
+
+On the pad for all sizes and never in v1. Mark decided it is **implemented in the first build**. It is the riskiest new geometry, so prototype it on the Metro area before anything depends on it.
+
+- **Question:** "Is your nearest street or path the same as my nearest street or path?"
+- **Data:** OSM `highway=*` ways for roads and paths, fetched for the play area plus a margin wide enough that every point's nearest way is inside the fetch (the same provably-enough check as section 9). Exclude non-routes such as `highway=proposed`, `construction` and `platform`. The catalogue leans towards inclusion, consistent with "visible on the mapping app" elsewhere in the rulebook.
+- **Identity:** two ways are the same street if they share a `name`. An unnamed way's identity is its own connected chain of unnamed ways. The report lists how much of the play area falls nearest to an unnamed chain, since those answers are the likeliest to be disputed.
+- **Geometry:** sample every way into points at a fixed spacing (tens of metres), label each point with its identity, build a Voronoi diagram of the points, and union the cells with the asker's identity, clipped to the play area. This avoids exact line Voronoi.
+- **Scale:** fine for a Metro-sized area. At Large scale the point count explodes, so the build should cap it, or the catalogue should disable the question above a play-area size the prototype finds workable. Do not reintroduce line buffering at scale (see the v1 performance traps in `CLAUDE.md`).
+- **Open for the build session:** sample spacing, the margin, and how streets that cross the play-area edge are handled. Settle them with the prototype and record them in the report.
 
 ### Reference world
 
@@ -330,8 +359,8 @@ Investigation book pages for radar, thermometer, matching, measuring, tentacles 
 | Matching: commercial airport, transit line, station name length, 1st to 3rd division, mountain, park, places of interest, hospital, library, foreign consulate | yes | carry over |
 | Matching: 4th admin division | no | add (section 7) |
 | Matching: landmass | null (Switzerland is one piece) | manifest flag, off by default; only meaningful where the play area spans islands |
-| **Matching: street or path** | **no** | **open question 16** |
-| Matching: nearest train station | v1 offers it, **not on the pad** | **open question 18** |
+| Matching: street or path | no | implement in the first build (section 7) |
+| Matching: nearest train station | v1 offers it, not on the pad | keep, as a tool for narrowing to an identified stop (section 7) |
 | Measuring: commercial airport, high-speed line, rail station, international border, sea level, water, mountain, park, places of interest, hospital, library, foreign consulate | yes | carry over |
 | Measuring: 1st and 2nd admin division border | yes (canton, district) | carry over; **only 1st and 2nd**, not 3rd or 4th |
 | Measuring: coastline | null | implement (section 7) |
@@ -404,9 +433,9 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 | 13 | Which account used the credits (assumed Google Cloud for v1 sweeps) | Mark confirms; only affects the history in section 3 |
 | 14 | Quality-signal thresholds for parks, golf courses and other categories | Tune on the first build |
 | 15 | Retention policy for old builds | Only needed if builds pile up |
-| 16 | Matching "street or path" (on the pad for all sizes, never in v1): implement, defer, or record the answer without a map effect | Mark decides |
-| 17 | Which stops count as "station" in each question when hiding stops include ferry landings and bus stations (rail station measuring, station name length, transit line) | Mark decides |
-| 18 | v1's "nearest train station" matching is not on the pad: drop, or keep as an opt-in house rule | Mark decides |
+| 16 | ~~Street or path matching~~ Decided: implement in the first build. Sample spacing, margin and edge handling remain for the prototype (section 7). | Prototype on the Metro area |
+| 17 | ~~Meaning of "station"~~ Decided: manifest `station_meaning`; "station" = every hiding stop, "rail station" = rail only. Still to confirm: transit line for bus stations uses OSM bus routes. | Mark confirms |
+| 18 | ~~Nearest train station matching~~ Decided: keep. | - |
 
 ## 17. Suggested build order
 
