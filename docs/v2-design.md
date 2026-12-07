@@ -139,14 +139,16 @@ A station counts if at least one ticket-covered line in the manifest serves it. 
 
 ### Metro game
 
-The group travels on Pop Pay As You Go (PAYG). Research by search only (nexus.org.uk was blocked from the sandbox, so confirm on Nexus before the game):
+The group travels on Pop Pay As You Go (PAYG). First found by search, then confirmed on 7 December 2026 by a Cowork run of the manifest prompt, which read Nexus, Travel North East and Northumberland Line pages directly (sources listed in the manifest's `sources`):
 
 - Pop PAYG covers the whole Metro network.
 - It covers the Northumberland Line, Newcastle to Ashington, every station (Seaton Delaval, Newsham, Blyth Bebside, Bedlington, Ashington), with a new zone D for the most northerly stations. Interchange with the Metro is at Newcastle and Northumberland Park.
-- It does **not** cover any other Northern service. MetroCentre is named as not covered, so it is out.
+- It does **not** cover any other Northern service. MetroCentre is named as not covered, so it is out. Some Sunday Northumberland Line trains run through to MetroCentre, so an OSM route relation may include it: the manifest removes it explicitly.
 - It covers Shields Ferry and buses.
 
-Metro game hiding stations: Metro, Northumberland Line, the two Shields Ferry landings, and bus stations tagged `amenity=bus_station` that fall inside the play area. Nexus quotes about 65 stations for Metro plus Northumberland Line.
+Metro game hiding stations: Metro, Northumberland Line, the two Shields Ferry landings, and bus stations tagged `amenity=bus_station` that fall inside the play area. The Metro has 60 stations on two lines (Green and Yellow), which the manifest lists separately so transit-line matching can tell them apart. The Northumberland Line adds six new stations, with fare zones A to D. Expect roughly 66 rail stops plus two ferry landings plus the bus stations, inside Small's 30 to 100 range.
+
+Announced but not in effect, and not in the manifest: a new North Shields ferry landing at the Fish Quay, and a proposed Metro extension to Washington. If either opens before a game, update the manifest and rebuild.
 
 Rejected: Metro only (drops wanted stations); every station of any type in the area (circular, and pulls in lines the ticket does not cover); every Pop bus stop (thousands of stops, the play area explodes, and OSM bus stop data is hard to check on Google Maps); bus terminals extending the area (would need an outer search boundary, and Pop buses run well beyond Tyne and Wear).
 
@@ -436,7 +438,7 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 |---|---|---|
 | 1 | ~~Small and Medium radar, matching and measuring lists~~ Closed 7 December 2026: investigation book supplied (section 11). | - |
 | 1a | ~~Metric values~~ Decided: imperial is the rule, kilometres are an exact display conversion, v1's rounded metric set is opt-in (section 11). | - |
-| 2 | Exact Pop PAYG coverage | Run `v2/areas/tyne-and-wear-metro/manifest-prompt.md`, whose research step reads the Nexus pages directly; fold its report into section 5 |
+| 2 | ~~Exact Pop PAYG coverage~~ Confirmed 7 December 2026 by the manifest prompt's research (section 5). | - |
 | 3 | ~~Where v2 lives~~ Decided: `/v2/`, with `areas/` beneath it; v1 keeps the site root. | - |
 | 4 | ~~Metro border~~ Decided: none named; border question greyed out for the Metro game. | - |
 | 5 | OSM tagging of Metro, Northumberland Line and Shields Ferry routes | First build report |
