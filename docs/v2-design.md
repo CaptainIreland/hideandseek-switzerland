@@ -188,7 +188,7 @@ Why a fallback list: a test on a UK-wide game showed one level per division fail
 
 ### Border
 
-The border question measures to a real boundary named in the manifest's `border` field, for example national borders in a UK-wide game. With none named it stays greyed out. It never measures to the play-area edge: in a corridor-shaped area every point lies within about one radius of the edge, so the answer carries almost no information. Whether the Metro manifest names a border (for example the Tyne and Wear county line) is open.
+The border question measures to a real boundary named in the manifest's `border` field, for example national borders in a UK-wide game. With none named it stays greyed out. It never measures to the play-area edge: in a corridor-shaped area every point lies within about one radius of the edge, so the answer carries almost no information. The Metro manifest names no border (Mark, 7 December 2026: "not sure it needs to"), so the question is greyed out for that game. Adding one later is a manifest edit and rebuild.
 
 ### Other layers
 
@@ -303,7 +303,7 @@ The Action runs when a manifest changes, or manually. It opens a pull request wi
 
 ## 10. App changes
 
-v2 is a separate app from v1 (section 13). It keeps v1's no-build-step, no-framework structure and vendored Leaflet and Turf.js.
+v2 is a separate app from v1 (section 14), served from `/v2/` with its builds under `/v2/areas/`, while v1 keeps the site root. It keeps v1's no-build-step, no-framework structure and vendored Leaflet and Turf.js.
 
 - **Area loading**: URL names area and build; data comes only from the build folder. No baked country literals.
 - **Question catalogue**: question types enabled per area data, greyed out with an explanation when data is missing.
@@ -330,12 +330,21 @@ v1's format is v5. v6 adds area, build, setup and amendments, roughly:
 ## 11. Game size
 
 - The manifest gives a default size and the list of allowed sizes. Size is chosen per game during setup, shared and locked at Start game.
-- Each size has its own question pad table (radar, thermometer, tentacle radii, hiding-zone radius, and any question types not available), extending v1's `UNIT_TABLE` with a size dimension. Imperial and metric remain parallel rule sets per size, as in v1.
+- Each size has its own question pad table (radar, thermometer, tentacle radii, hiding-zone radius, and any question types not available), extending v1's `UNIT_TABLE` with a size dimension.
+
+**Units: the imperial pad is the rule set; kilometres are a display.** Mark has only the imperial investigation book, and a search found no official metric pad (a fan-maintained rules site lists the miles with converted kilometres, and a February 2025 Reddit thread describes players making their own metric version). v1's `CLAUDE.md` describes its metric values (15 km radar, 75 km thermometer and so on) as an official parallel set; that claim could not be verified and is probably a house conversion. So in v2:
+
+- Every distance's geometry uses the exact imperial value (1/4 mi = 0.402336 km).
+- The units toggle only changes how distances are shown, rounded sensibly for reading (for example "1/4 mi (0.4 km)", "10 mi (16 km)"). Two teams on different display units are therefore always playing the same questions.
+- v1's rounded metric set (radar 0.5, 1, 2, 5, 10, 15, 40, 80, 160 km; thermometer 1, 5, 15, 75 km; tentacles 2 and 25 km; hiding zones 0.5 and 1 km) survives only as an opt-in manifest setting, `"distance_rules": "v1-metric"`, for a group that wants round metric numbers. It changes geometry, so it is part of the build's fingerprint.
+- The radar pad also has a "choose" option for any distance (per the fan rules site; the photo cuts off below 100 mi). v1's typed distance field already covers it.
+
+Rejected: keeping v1's parallel metric rule set as the default (unverified as official, and lets two teams ask different questions).
 - Mark's framing was "per-area setting". It became per game, with a per-area default, because the same area can sensibly be played at more than one size. Rejected: size fixed in the manifest (two builds of the same data to play two sizes).
 
 ### What the rulebook says by size
 
-From photos of the rulebook Mark supplied on 7 December 2026 (pages 2, 4, 31, 33, 35, the tentacle pages and the game-size table). Imperial values are printed in the book. Metric values in brackets are **inferred** by position from v1's paired `UNIT_TABLE` and need checking against the book's metric pad.
+From photos of the rulebook Mark supplied on 7 December 2026 (pages 2, 4, 31, 33, 35, the tentacle pages and the game-size table). Imperial values are printed in the book and are the rule. Metric values in brackets are v1's rounded set, which v2 uses only with the opt-in `v1-metric` setting described above; by default kilometres are an exact conversion shown for reading.
 
 | Rule | Small | Medium | Large |
 |---|---|---|---|
@@ -418,10 +427,10 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 | # | Question | What settles it |
 |---|---|---|
 | 1 | ~~Small and Medium radar, matching and measuring lists~~ Closed 7 December 2026: investigation book supplied (section 11). | - |
-| 1a | Metric values for Small and Medium (inferred by position from v1's Large pairs; the book photographed is imperial) | Check a metric investigation book; not blocking for an imperial game |
-| 2 | Exact Pop PAYG coverage | Check Nexus pages directly (research was search snippets only) |
-| 3 | Where v2 lives, given v1 keeps the site root (assumed `/v2/`, with `areas/` beneath it) | Mark confirms |
-| 4 | Does the Metro manifest name a border? | Mark decides when writing the manifest |
+| 1a | ~~Metric values~~ Decided: imperial is the rule, kilometres are an exact display conversion, v1's rounded metric set is opt-in (section 11). | - |
+| 2 | Exact Pop PAYG coverage | A Cowork session checks the Nexus pages directly (prompt drafted 7 December 2026); paste its findings into section 5 |
+| 3 | ~~Where v2 lives~~ Decided: `/v2/`, with `areas/` beneath it; v1 keeps the site root. | - |
+| 4 | ~~Metro border~~ Decided: none named; border question greyed out for the Metro game. | - |
 | 5 | OSM tagging of Metro, Northumberland Line and Shields Ferry routes | First build report |
 | 6 | UK admin levels and coverage for the Metro area | First build report |
 | 7 | Elevation dataset, licence, grid and rounding for the Metro area | Research at build time, tune on real data |
