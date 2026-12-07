@@ -87,7 +87,9 @@ Illustrative schema. The build session finalises field names. Values marked "res
   },
 
   "divisions": [
-    { "label": "Council area", "admin_levels": [8, 6] }
+    { "pad": 1, "label": "Nation", "admin_levels": [4] },
+    { "pad": 2, "label": "County", "admin_levels": [6] },
+    { "pad": 3, "label": "Council area", "admin_levels": [8, 6] }
   ],
 
   "border": null,
@@ -188,7 +190,8 @@ General principle: the app no longer hard-codes a question list. Each question t
 
 ### Administrative divisions (replacing canton, district and municipality)
 
-- Each game division maps to an **ordered fallback list** of OSM `admin_level` values plus a label shown to players. For example, `{"label": "Council area", "admin_levels": [8, 6]}` means a district where one exists, otherwise a unitary authority.
+- Each game division names the **investigation book number** it answers (`pad`: 1 to 4, because the pad asks "1st admin division" and so on by number) and maps to an **ordered fallback list** of OSM `admin_level` values plus a label shown to players. A pad number with no entry is a valid null answer, as the rulebook allows ("some places have no fourth administrative division").
+- A division that is the same everywhere in the play area (for example the nation in a Metro game) is still offered, and the app says its answer is always "same" here rather than hiding it. For example, `{"label": "Council area", "admin_levels": [8, 6]}` means a district where one exists, otherwise a unitary authority.
 - For a point, the division is the first level in the list with a polygon containing it. Matching compares polygon identity, so mixed levels are fine.
 - The build report shows, per division, the share of the play area covered and where the gaps are, so a gap is found before the game, not during it.
 - The 1st and 2nd divisions also supply "measure to division border" questions, replacing v1's canton border and district border. The investigation book lists border measuring for the 1st and 2nd divisions only, so the 3rd and 4th get matching but not border measuring.

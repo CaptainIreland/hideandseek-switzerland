@@ -98,8 +98,8 @@ Follow this schema. Comments explain each field; do not include comments in your
     "rail_station": ["rail"]                 // kinds that count when a question says "rail station"
   },
 
-  "divisions": [                             // up to four; each tries its admin_levels in order
-    { "label": "Name players will see", "admin_levels": [8, 6] }
+  "divisions": [                             // one entry per investigation-book division that exists here, at most four
+    { "pad": 3, "label": "Name players will see", "admin_levels": [8, 6] }   // pad = which "Nth admin division" question this answers; admin_levels tried in order
   ],
 
   "border": null,                            // or { "label": "...", "refs": ["resolve: ..."] } for a real boundary
@@ -137,7 +137,7 @@ Rules for the manifest:
 - Everything in the GAME BRIEF's fixed decisions goes in as given.
 - "osm": "resolve" everywhere; never invent IDs or coordinates.
 - Every line, ferry and add or remove entry must trace back to a source in "sources".
-- Use admin_levels from OpenStreetMap's admin_level scheme for this country. If unsure, give your best ordered guess and list it as an uncertainty; the build report shows coverage.
+- Map the investigation book's 1st to 4th administrative divisions to this country's levels, one entry each with its "pad" number. Omit a pad number only where that division does not exist here. Keep a division that is the same across the whole play area (the app marks it as always "same"). Use OpenStreetMap's admin_level scheme for this country; if unsure, give your best ordered guess and list it as an uncertainty, since the build report shows coverage.
 - Set layers to match the geography you found (coastline true only if there is one, and so on).
 
 ## Step 5: output
