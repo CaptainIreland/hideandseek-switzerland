@@ -205,7 +205,7 @@ Hiding stops now come in kinds: `rail` (Metro, Northumberland Line), `ferry` (Sh
 - **"Station"**, wherever the pad says station without "rail", means **every hiding stop**. That covers station name length, transit line and the station tools below.
 - **"Rail station"** (measuring) means **rail only**, so ferry landings and bus stations are not measured to.
 
-Transit line matching therefore needs a line for every hiding stop. Rail and ferry lines come from the OSM route relations that define them. For bus stations, the build fetches the OSM bus route relations that stop there. The report lists any hiding stop with no line found, which gives a null answer for an asker whose nearest stop it is. (Applying the "every hiding stop" rule to transit line is Claude's reading of Mark's answer, recorded for confirmation.)
+Transit line matching uses every hiding stop, including the bus stations already in the game (the `amenity=bus_station` terminals inside the play area). Rail and ferry lines come from the OSM route relations that define them. For each included bus station, the build fetches the OSM bus routes that stop there. A bus line's matching region is the hiding zones of the *hiding stops* on that route only: ordinary roadside bus stops are never stations and are skipped. Mark decided this on 7 December 2026 ("skip bus stations apart from the significant ones we've already included"). The report lists any hiding stop with no line found, which gives a null answer for an asker whose nearest stop it is.
 
 ### Station tools that are not on the pad
 
@@ -434,7 +434,7 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 | 14 | Quality-signal thresholds for parks, golf courses and other categories | Tune on the first build |
 | 15 | Retention policy for old builds | Only needed if builds pile up |
 | 16 | ~~Street or path matching~~ Decided: implement in the first build. Sample spacing, margin and edge handling remain for the prototype (section 7). | Prototype on the Metro area |
-| 17 | ~~Meaning of "station"~~ Decided: manifest `station_meaning`; "station" = every hiding stop, "rail station" = rail only. Still to confirm: transit line for bus stations uses OSM bus routes. | Mark confirms |
+| 17 | ~~Meaning of "station"~~ Decided: manifest `station_meaning`; "station" = every hiding stop, "rail station" = rail only; transit line includes the game's bus stations via their OSM bus routes, ordinary bus stops skipped. | - |
 | 18 | ~~Nearest train station matching~~ Decided: keep. | - |
 
 ## 17. Suggested build order
