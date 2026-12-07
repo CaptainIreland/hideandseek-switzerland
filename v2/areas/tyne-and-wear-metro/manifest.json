@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "id": "tyne-and-wear-metro",
+  "name": "Tyne and Wear Metro and Northumberland Line",
+  "units_default": "mi",
+  "distance_rules": "imperial",
+  "game_size": {
+    "default": "small",
+    "allowed": [
+      "small"
+    ]
+  },
+  "play_area": {
+    "type": "station-buffer"
+  },
+  "stations": {
+    "lines": [
+      {
+        "label": "Green line",
+        "kind": "rail",
+        "operator": "Nexus",
+        "osm": "resolve"
+      },
+      {
+        "label": "Yellow line",
+        "kind": "rail",
+        "operator": "Nexus",
+        "osm": "resolve"
+      },
+      {
+        "label": "Northumberland Line",
+        "kind": "rail",
+        "operator": "Northern",
+        "osm": "resolve"
+      }
+    ],
+    "ferries": [
+      {
+        "label": "Shields Ferry",
+        "kind": "ferry",
+        "osm": "resolve"
+      }
+    ],
+    "extra_candidates": [
+      {
+        "rule": "amenity=bus_station",
+        "kind": "bus",
+        "inside_play_area_only": true,
+        "default": "on"
+      }
+    ],
+    "add": [],
+    "remove": [
+      {
+        "name": "MetroCentre",
+        "reason": "Pop Pay As You Go cannot be used to MetroCentre station or on any Northern service other than the Northumberland Line (Nexus, 12 December 2024 and nexus.org.uk/payg-rail). Some Sunday Northumberland Line trains run through to MetroCentre, so an OpenStreetMap route relation may include it."
+      }
+    ]
+  },
+  "station_meaning": {
+    "station": [
+      "rail",
+      "ferry",
+      "bus"
+    ],
+    "rail_station": [
+      "rail"
+    ]
+  },
+  "divisions": [
+    {
+      "pad": 1,
+      "label": "Nation",
+      "admin_levels": [
+        4
+      ]
+    },
+    {
+      "pad": 2,
+      "label": "County",
+      "admin_levels": [
+        6
+      ]
+    },
+    {
+      "pad": 3,
+      "label": "Council area",
+      "admin_levels": [
+        8,
+        6
+      ]
+    }
+  ],
+  "border": null,
+  "reference_clip": null,
+  "categories": {
+    "museum": {},
+    "library": {},
+    "cinema": {},
+    "hospital": {},
+    "zoo": {},
+    "aquarium": {},
+    "themepark": {},
+    "golf": {},
+    "park": {},
+    "airport": {},
+    "consulate": {}
+  },
+  "layers": {
+    "coastline": true,
+    "landmass": false,
+    "water": {
+      "min_area_km2": "tune"
+    },
+    "elevation": {
+      "source": "default",
+      "grid_km": "tune",
+      "round_m": "tune"
+    },
+    "mountains": null,
+    "highspeed": {
+      "min_kmh": 200
+    }
+  },
+  "house_rules": {
+    "nearest_station_matching": true
+  },
+  "cross_checks": [
+    {
+      "what": "stations",
+      "source": "NaPTAN (Department for Transport), Open Government Licence v3.0"
+    },
+    {
+      "what": "ferry landings",
+      "source": "NaPTAN (Department for Transport), Open Government Licence v3.0"
+    },
+    {
+      "what": "bus stations",
+      "source": "NaPTAN (Department for Transport), Open Government Licence v3.0"
+    },
+    {
+      "what": "hospitals",
+      "source": "NHS Organisation Data Service, NHS Trust Sites (ets.csv) on data.gov.uk, UK Open Government Licence"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nexus.org.uk/payg-rail",
+      "read": "2026-12-07",
+      "used_for": "Pop PAYG valid on the Northumberland Line between Newcastle and Ashington; not valid on any other Northern service; zones A to D"
+    },
+    {
+      "url": "https://www.nexus.org.uk/pop/payg",
+      "read": "2026-12-07",
+      "used_for": "Pop PAYG valid on Metro, buses, Shields Ferry and Northumberland Line"
+    },
+    {
+      "url": "https://www.nexus.org.uk/news/item/pop-cards-are-valid-new-northumberland-line",
+      "read": "2026-12-07",
+      "used_for": "MetroCentre exclusion, Sunday through trains, creation of zone D"
+    },
+    {
+      "url": "https://travelnortheast.uk/ticket-terms-and-conditions/",
+      "read": "2026-12-07",
+      "used_for": "Section 4.1 services Pop PAYG is valid on, smartcard and Android"
+    },
+    {
+      "url": "https://travelnortheast.uk/tickets/pop",
+      "read": "2026-12-07",
+      "used_for": "Pop PAYG validity on Metro, Shields Ferry, Northumberland Line and buses"
+    },
+    {
+      "url": "https://www.northumberlandline.uk/ticketing",
+      "read": "2026-12-07",
+      "used_for": "Northumberland Line stations by fare zone"
+    },
+    {
+      "url": "https://www.northumberlandline.uk/stations",
+      "read": "2026-12-07",
+      "used_for": "Northumberland Line station list, Manors calling pattern, Metro interchanges"
+    },
+    {
+      "url": "https://www.northumberlandline.uk/",
+      "read": "2026-12-07",
+      "used_for": "Line fully open, all six new stations running"
+    },
+    {
+      "url": "https://northernrailway.co.uk/destinations/northumberland",
+      "read": "2026-12-07",
+      "used_for": "Northern as operator; stops served"
+    },
+    {
+      "url": "https://travelnortheast.uk/ways-to-travel/metro/",
+      "read": "2026-12-07",
+      "used_for": "Metro has 60 stations; Pop PAYG valid on all Metro services"
+    },
+    {
+      "url": "https://travelnortheast.uk/ways-to-travel/metro/metro-maps/",
+      "read": "2026-12-07",
+      "used_for": "Fare zone map covering the Northumberland Line"
+    },
+    {
+      "url": "https://www.nexus.org.uk/news/item/pay-you-go-metro-travel-arrives-android-smartphones",
+      "read": "2026-12-07",
+      "used_for": "Nexus operates Metro; Pop PAYG on Android phones"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Tyne_and_Wear_Metro_stations",
+      "read": "2026-12-07",
+      "used_for": "Names of all 60 Metro stations"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Green_line_(Tyne_and_Wear_Metro)",
+      "read": "2026-12-07",
+      "used_for": "Green line station order"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Tyne_and_Wear_Metro",
+      "read": "2026-12-07",
+      "used_for": "Yellow line station order; network of 60 stations on two lines"
+    },
+    {
+      "url": "https://www.nexus.org.uk/ferry/safety-and-accessibility",
+      "read": "2026-12-07",
+      "used_for": "Names of the North Shields and South Shields ferry landings"
+    },
+    {
+      "url": "https://www.northeast-ca.gov.uk/news/transport/all-aboard-ferry-landing-funding-set-to-be-agreed-in-project-to-boost-visitor-numbers-and-jobs-at-the-mouth-of-the-tyne",
+      "read": "2026-12-07",
+      "used_for": "Planned new North Shields ferry landing at the Fish Quay"
+    },
+    {
+      "url": "https://www.nexus.org.uk/news/item/north-east-bus-stations-made-covid-secure-extra-staff-duty",
+      "read": "2026-12-07",
+      "used_for": "Major bus stations and interchanges managed by Nexus"
+    },
+    {
+      "url": "https://www.nexus.org.uk/metro/metro-washington/faqs-about-metro-washington",
+      "read": "2026-12-07",
+      "used_for": "Proposed Metro to Washington stations and target date"
+    },
+    {
+      "url": "https://www.ons.gov.uk/methodology/geography/ukgeographies/administrativegeography/england",
+      "read": "2026-12-07",
+      "used_for": "Administrative hierarchy in England"
+    },
+    {
+      "url": "https://wiki.openstreetmap.org/wiki/Counties_in_England",
+      "read": "2026-12-07",
+      "used_for": "OpenStreetMap admin levels 6 and 8; Tyne and Wear has no administrative county council"
+    },
+    {
+      "url": "https://lists.openstreetmap.org/pipermail/talk-gb/2020-July/024978.html",
+      "read": "2026-12-07",
+      "used_for": "OpenStreetMap coverage at admin levels 6, 8 and 10 in England"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/East_Coast_Main_Line",
+      "read": "2026-12-07",
+      "used_for": "East Coast Main Line operating speed of 125 mph through Newcastle"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Newcastle_International_Airport",
+      "read": "2026-12-07",
+      "used_for": "Newcastle International Airport IATA code NCL"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/national-public-transport-access-node-schema",
+      "read": "2026-12-07",
+      "used_for": "NaPTAN coverage and licence"
+    },
+    {
+      "url": "https://beta-naptan.dft.gov.uk/",
+      "read": "2026-12-07",
+      "used_for": "NaPTAN download and licence"
+    },
+    {
+      "url": "https://www.data.gov.uk/dataset/405edf62-e9e7-46d7-84d5-52fb35500c0f/nhs-trust-sites",
+      "read": "2026-12-07",
+      "used_for": "NHS Trust Sites dataset and licence"
+    }
+  ]
+}
