@@ -177,6 +177,7 @@ General principle: the app no longer hard-codes a question list. Each question t
 - For a point, the division is the first level in the list with a polygon containing it. Matching compares polygon identity, so mixed levels are fine.
 - The build report shows, per division, the share of the play area covered and where the gaps are, so a gap is found before the game, not during it.
 - Divisions also supply "measure to division border" questions, replacing v1's canton border and district border.
+- The catalogue supports up to **four** divisions. The rulebook defines 1st to 4th, notes that "some places have no fourth administrative division", and leaves seekers to clarify ambiguity. v1 only had three. A point with no polygon at any level in its list is a valid null answer, as v1 already treats abolished Swiss districts.
 
 Why a fallback list: a test on a UK-wide game showed one level per division fails. Per search results (the OSM wiki was blocked, so unchecked): the four nations are level 4; English regions now carry `boundary=statistical`, so level 5 may be empty; unitary authorities have no separate level 8 district; English parishes (level 10) are absent across most cities. Rejected: one level per division, auto-picking levels (meaningless labels to players), hard-coded UK levels (breaks "any area").
 
@@ -206,7 +207,7 @@ Rejected: reference world = play area (a museum 100 m outside a zone would not e
 ### Places
 
 - One shared catalogue (not per manifest) defines each category by an OSM tag rule plus an optional quality signal. A manifest may tighten or loosen a rule and add or remove places. The build report lists every match.
-- **Lean towards inclusion**, so the app matches what players see on Google Maps. Exclude only where the category definition clearly rules something out.
+- **Lean towards inclusion**, so the app matches what players see on Google Maps. Exclude only where the category definition clearly rules something out. The rulebook backs this: it defines each tentacle category as "anything correctly categorised as [X] by your mapping app".
 - v1's review-count filter and the in-app minimum-reviews slider are removed (OSM has no reviews).
 
 Rules settled against the disputes that came up in v1:
@@ -303,7 +304,31 @@ v1's format is v5. v6 adds area, build, setup and amendments, roughly:
 - Each size has its own question pad table (radar, thermometer, tentacle radii, hiding-zone radius, and any question types not available), extending v1's `UNIT_TABLE` with a size dimension. Imperial and metric remain parallel rule sets per size, as in v1.
 - Mark's framing was "per-area setting". It became per game, with a per-area default, because the same area can sensibly be played at more than one size. Rejected: size fixed in the manifest (two builds of the same data to play two sizes).
 
-**Blocking:** the repository holds only the Large pad. Small and Medium values must come from the rulebook; Mark will supply them. The Metro game is Small, so the first real game is blocked until they arrive. Build everything else in the meantime, with Large working.
+### What the rulebook says by size
+
+From photos of the rulebook Mark supplied on 7 December 2026 (pages 2, 4, 31, 33, 35, the tentacle pages and the game-size table). Imperial values are printed in the book. Metric values in brackets are **inferred** by position from v1's paired `UNIT_TABLE` and need checking against the book's metric pad.
+
+| Rule | Small | Medium | Large |
+|---|---|---|---|
+| Typical area | single town, small city or part of a large city | major city, metro area or region | large region, country or several small countries |
+| Stations / map size | 30 to 100 stations; 10 to 100 sq mi | 100 to 500; 100 to 1,000 sq mi | 500+; 1,000+ sq mi |
+| Hiding-zone radius | 1/4 mi (0.5 km) | 1/4 mi (0.5 km) | 1/2 mi (1 km) |
+| Hiding period | 30 min | 60 min | 180 min |
+| Thermometer | 1/2 mi, 3 mi (1, 5 km) | adds 10 mi (15 km) | adds 50 mi (75 km) |
+| Tentacles | **none** | museums, libraries, movie theatres, hospitals within 1 mi (2 km) | adds metro lines, zoos, aquariums, amusement parks within 15 mi (25 km) |
+| Photo answer time | 10 min | 10 min | 20 min |
+
+Consequences for the build:
+
+- Small and Medium share the 1/4 mi hiding zone, so a Metro game switched between them keeps the same play area.
+- **Small games have no tentacle questions**, so the tentacle form is hidden for Small.
+- **"Metro lines within 15 miles" is a Large tentacle that v1 never implemented.** v2 can, from the OSM route relations already fetched for transit matching.
+- Every tentacle category is defined as "anything correctly categorised as [X] by your mapping app", which supports the inclusion principle in section 7.
+- The build report compares the station count and play-area size against the size table and warns when an area falls outside it. Expected for the Metro game: about 70 stations (inside Small's range), and a play area of roughly 10 sq mi or a little less, because 70 circles of 1/4 mi cover at most about 13.7 sq mi before overlap. That is at the bottom of Small's range. The rulebook's figure probably describes the transit system's footprint rather than the union of hiding zones, so treat this as a sanity check, not a rule.
+- Hiding period and photo answer time are not modelled by v1. A setup screen could display them, or a timer could use them later; neither is needed for the first build.
+- Photo questions (tallest structure, the sky, train platform, streets traced and so on) are answered with photographs, not geometry, and stay out of scope as in v1.
+
+**Still missing, and still blocking Small and Medium:** the per-size lists for **radar distances**, **matching** and **measuring** questions. None of the photos cover them. Without them the app cannot know which matching and measuring questions a Small game offers, which also decides how much place data the Metro game actually needs. Build everything else in the meantime, with Large working.
 
 ## 12. Cost
 
@@ -343,7 +368,8 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 
 | # | Question | What settles it |
 |---|---|---|
-| 1 | Small and Medium question pads (blocks the Metro game) | Mark supplies the rulebook tables |
+| 1 | Small and Medium radar, matching and measuring lists (blocks the Metro game). Hiding zones, thermometer and tentacles are now known (section 11). | Mark supplies photos of those rulebook pages |
+| 1a | Metric values for Small and Medium (inferred by position from v1's Large pairs) | Check the book's metric pad |
 | 2 | Exact Pop PAYG coverage | Check Nexus pages directly (research was search snippets only) |
 | 3 | Where v2 lives, given v1 keeps the site root (assumed `/v2/`, with `areas/` beneath it) | Mark confirms |
 | 4 | Does the Metro manifest name a border? | Mark decides when writing the manifest |
@@ -368,4 +394,4 @@ v1 stays frozen as a legacy copy at its current address, untouched by the v2 bui
 5. Places catalogue, reference-world fetch with the correctness check, cross-checks.
 6. Divisions, border, coastline, water, transit lines, elevation.
 7. Tailoring, practice slot, amendment flow.
-8. Small and Medium pads once supplied, then the first Metro game.
+8. Small and Medium tables (section 11) once radar, matching and measuring are supplied, plus the Large metro-line tentacle, then the first Metro game.
